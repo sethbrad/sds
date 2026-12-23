@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SDS — Seth Design System Showcase</title>
+  <title>SDS — Component &amp; Token Overview</title>
 
   <!-- sds:assets:start -->
   <!-- 1. SDS Styles (zero build step) -->
@@ -22,205 +22,518 @@
   <!-- sds:assets:end -->
 
   <style>
-    .demo-layout {
+    .section-grid {
       display: grid;
-      gap: var(--sds-space-5);
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: var(--sds-space-4);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
       align-items: start;
     }
-    .stats-row {
+
+    .swatch-grid {
       display: grid;
       gap: var(--sds-space-2);
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     }
-    .index-row {
+
+    .swatch {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--sds-space-3);
-      padding: var(--sds-space-2) 0;
-      border-bottom: 1px solid var(--sds-border);
+      align-items: center;
+      gap: var(--sds-space-2);
+      padding: 0.45rem 0.55rem;
+      background: var(--sds-surface-subtle);
+      border: 1px solid var(--sds-border);
+      border-radius: var(--sds-radius);
+      font-family: var(--sds-font-mono);
+      font-size: var(--sds-text-xs);
     }
-    .index-row:last-child {
-      border-bottom: 0;
+
+    .swatch-chip {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      border: 1px solid var(--sds-border-strong);
+      border-radius: var(--sds-radius);
+    }
+
+    .swatch-meta {
+      min-width: 0;
+      line-height: 1.3;
+    }
+
+    .swatch-name {
+      font-weight: 600;
+      color: var(--sds-text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .swatch-val {
+      color: var(--sds-text-muted);
+      font-size: 11px;
+    }
+
+    .stat-grid {
+      display: grid;
+      gap: var(--sds-space-3);
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .code-box {
+      margin: 0;
+      padding: var(--sds-space-3);
+      background: var(--sds-surface-subtle);
+      border: 1px solid var(--sds-border);
+      border-radius: var(--sds-radius);
+      font-family: var(--sds-font-mono);
+      font-size: var(--sds-text-xs);
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .sublabel {
+      font-family: var(--sds-font-mono);
+      font-size: var(--sds-text-xs);
+      color: var(--sds-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--sds-space-2);
+    }
+
+    .page-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sds-space-2);
+      padding-top: var(--sds-space-3);
+      border-top: 1px dashed var(--sds-border);
+      font-family: var(--sds-font-mono);
+      font-size: var(--sds-text-xs);
+      color: var(--sds-text-muted);
     }
   </style>
 </head>
 <body>
   <div class="sds-container sds-stack">
-    <!-- Shared Unified Navigation -->
-    <sds-nav brand="seth.dev" href="#top" status-label="all systems nominal" status-tone="ok">
-      <a href="#portfolio" aria-current="page">portfolio</a>
-      <a href="#services">services</a>
-      <a href="#notes">notes</a>
+
+    <!-- Unified Navigation Bar -->
+    <sds-nav brand="sds" href="#top" status-label="v1.0 · glacier slate" status-tone="accent">
+      <a href="#tokens" aria-current="page">tokens</a>
+      <a href="#typography">type</a>
+      <a href="#controls">controls</a>
+      <a href="#layout">layout</a>
+      <a href="#feedback">feedback</a>
+      <a href="https://github.com/sethbrad/sds" target="_blank" rel="noopener noreferrer">github</a>
       <sds-button slot="actions" size="sm" id="theme-btn">theme: light</sds-button>
       <sds-button slot="actions" size="sm" id="density-btn">density: normal</sds-button>
     </sds-nav>
 
-    <sds-callout tone="info" heading="sds v1.0 · glacier slate + crisp offset" dismissible>
-      Both your portfolio and service dashboard share the same <code>sds-tokens.css</code>, dotted canvas,
-      monospace headers, and <code>&lt;sds-*&gt;</code> Lit elements.
-    </sds-callout>
-
-    <!-- Portfolio + Service Dashboard Side-by-Side -->
-    <div class="demo-layout">
-      <!-- PORTFOLIO CONTEXT -->
-      <sds-panel id="portfolio" heading="README.md — portfolio" meta="rev 2026.12">
-        <div class="sds-stack">
+    <!-- Overview Header -->
+    <sds-panel id="top" heading="README.md — seth design system" meta="lit 3 · jsdoc · zero-cdn">
+      <div class="section-grid">
+        <div class="sds-stack" style="gap: var(--sds-space-3);">
           <div>
-            <div class="sds-eyebrow">// hello</div>
-            <h1 style="margin-top: 0.25rem;">Seth — systems &amp; web engineer.</h1>
-            <p class="sds-muted" style="margin: 0.5rem 0 0;">
-              Building durable web tools, small Lit components, and self-hosted services. Browse
-              <a href="#work">selected work</a> or jump to the <a href="#services">service monitor</a>.
+            <div class="sds-eyebrow">// component overview</div>
+            <h1 style="margin-top: 0.25rem;">Seth Design System (SDS)</h1>
+          </div>
+          <p class="sds-muted" style="margin: 0;">
+            A subtle old-internet visual language built on <strong>Glacier Slate</strong> cool-blue neutrals,
+            a dotted canvas, monospace chrome, and <strong>Crisp Offset</strong> tactile controls. Implemented as
+            CSS custom properties (<code>--sds-*</code>) and framework-agnostic Lit Web Components
+            (<code>&lt;sds-*&gt;</code>).
+          </p>
+          <div class="sds-row">
+            <sds-badge tone="accent" dot>glacier slate</sds-badge>
+            <sds-badge>crisp offset</sds-badge>
+            <sds-badge bracketed>10 elements</sds-badge>
+            <sds-badge bracketed>system fonts</sds-badge>
+          </div>
+        </div>
+
+        <div class="sds-stack" style="gap: var(--sds-space-2);">
+          <div class="sublabel">drop-in consumer usage</div>
+          <pre class="code-box">&lt;link rel="stylesheet" href="./sds/sds.css" /&gt;
+&lt;script type="module" src="./sds/sds.js"&gt;&lt;/script&gt;</pre>
+          <div class="sds-row" style="justify-content: space-between;">
+            <span class="sds-mono sds-muted" style="font-size: var(--sds-text-xs);">
+              Toggle theme &amp; density in the top bar to test every component live.
+            </span>
+          </div>
+        </div>
+      </div>
+    </sds-panel>
+
+    <!-- 1. Color Tokens -->
+    <sds-panel id="tokens" heading="tokens.css — color palette" meta="light &amp; dark">
+      <div class="sds-stack" style="gap: var(--sds-space-3);">
+        <p class="sds-muted" style="margin: 0; font-size: var(--sds-text-sm);">
+          Semantic tokens adapt automatically via <code>prefers-color-scheme</code> or explicitly via
+          <code>data-sds-theme="light|dark"</code>. Swatches below read live computed values.
+        </p>
+        <div id="swatch-grid" class="swatch-grid"></div>
+      </div>
+    </sds-panel>
+
+    <!-- 2. Typography & Base CSS -->
+    <sds-panel id="typography" heading="base.css — typography &amp; prose" meta="zero-dependency stacks">
+      <div class="section-grid">
+        <div class="sds-stack" style="gap: var(--sds-space-3);">
+          <div class="sublabel">monospace heading scale</div>
+          <div class="sds-eyebrow">// eyebrow label</div>
+          <h1>Heading 1 · 28px mono</h1>
+          <h2>Heading 2 · 22px mono</h2>
+          <h3>Heading 3 · 18px mono</h3>
+          <h4>Heading 4 · 14px uppercase</h4>
+        </div>
+
+        <div class="sds-stack" style="gap: var(--sds-space-3);">
+          <div class="sublabel">prose, links &amp; dividers</div>
+          <div class="sds-prose" style="font-size: var(--sds-text-sm);">
+            <p>
+              Body copy uses clean system sans-serif for long-form legibility, while chrome, headings, and
+              <code>inline code</code> stay in tabular monospace.
+            </p>
+            <p style="margin-bottom: 0;">
+              Hyperlinks keep honest underlines with a classic <a href="#tokens">standard link</a> and distinct
+              <code>:visited</code> tone. Press <code>Tab</code> to see the <code>2px dotted</code> focus ring.
             </p>
           </div>
+          <hr class="sds-divider" style="margin: 0;" />
+          <hr class="sds-divider sds-divider--solid" style="margin: 0;" />
+        </div>
+      </div>
+    </sds-panel>
 
-          <hr class="sds-divider" />
-
-          <div id="work">
-            <div class="sds-row" style="justify-content: space-between; margin-bottom: 0.35rem;">
-              <span class="sds-mono sds-muted" style="font-size: var(--sds-text-xs);">INDEX · SELECTED WORK</span>
-              <sds-badge bracketed>03</sds-badge>
-            </div>
-
-            <div class="index-row">
-              <div>
-                <a href="#sds" class="sds-mono" style="font-size: var(--sds-text-xs); font-weight: 600;">sds-elements</a>
-                <div class="sds-muted" style="font-size: var(--sds-text-xs);">Zero-dependency Lit + JSDoc design system.</div>
-              </div>
-              <sds-badge tone="ok" dot>active</sds-badge>
-            </div>
-
-            <div class="index-row">
-              <div>
-                <a href="#dash" class="sds-mono" style="font-size: var(--sds-text-xs); font-weight: 600;">service-dash</a>
-                <div class="sds-muted" style="font-size: var(--sds-text-xs);">Homelab &amp; production health monitor.</div>
-              </div>
-              <sds-badge tone="accent">v2.4</sds-badge>
-            </div>
-
-            <div class="index-row">
-              <div>
-                <a href="#bookmarks" class="sds-mono" style="font-size: var(--sds-text-xs); font-weight: 600;">bookmarks.txt</a>
-                <div class="sds-muted" style="font-size: var(--sds-text-xs);">Plain-text web directory &amp; RSS reader.</div>
-              </div>
-              <sds-badge bracketed>2025</sds-badge>
+    <!-- 3. Interactive Controls -->
+    <div id="controls" class="section-grid">
+      <!-- Buttons -->
+      <sds-panel heading="&lt;sds-button&gt;" meta="form-associated">
+        <div class="sds-stack">
+          <div>
+            <div class="sublabel">variants</div>
+            <div class="sds-row">
+              <sds-button id="click-demo">default</sds-button>
+              <sds-button variant="primary">primary</sds-button>
+              <sds-button variant="ghost">ghost</sds-button>
+              <sds-button variant="danger">danger</sds-button>
             </div>
           </div>
 
+          <hr class="sds-divider" style="margin: 0;" />
+
+          <div>
+            <div class="sublabel">sizes, states &amp; link mode</div>
+            <div class="sds-row">
+              <sds-button size="sm">small</sds-button>
+              <sds-button size="sm" variant="primary">small primary</sds-button>
+              <sds-button loading>loading</sds-button>
+              <sds-button disabled>disabled</sds-button>
+              <sds-button href="#top">anchor href</sds-button>
+            </div>
+          </div>
+        </div>
+        <span slot="footer" class="sds-mono sds-muted" id="click-readout" style="font-size: var(--sds-text-xs);">
+          press a button to feel the 2px crisp offset
+        </span>
+      </sds-panel>
+
+      <!-- Inputs -->
+      <sds-panel heading="&lt;sds-input&gt;" meta="form-associated">
+        <div class="sds-stack" style="gap: var(--sds-space-3);">
+          <sds-input
+            id="demo-input"
+            label="Command or query"
+            prefix="$"
+            placeholder="type something..."
+            hint="Emits sds-input on keystroke and sds-change on blur."
+            clearable
+          ></sds-input>
+
+          <sds-input
+            label="Required field (error state)"
+            value="invalid@"
+            error="Enter a valid address before continuing."
+            required
+          ></sds-input>
+
+          <sds-input label="Disabled input" value="read-only-token" disabled></sds-input>
+        </div>
+        <span slot="footer" class="sds-mono sds-muted" id="input-readout" style="font-size: var(--sds-text-xs);">
+          value: ""
+        </span>
+      </sds-panel>
+
+      <!-- Switches & Checkboxes -->
+      <sds-panel heading="&lt;sds-switch&gt;" meta="switch | checkbox">
+        <div class="sds-stack" style="gap: var(--sds-space-3);">
+          <div>
+            <div class="sublabel">switch variant</div>
+            <div class="sds-stack" style="gap: var(--sds-space-2);">
+              <sds-switch id="demo-switch" checked label="Enable crisp offset" hint="Toggles tactile 2px shadows across controls."></sds-switch>
+              <sds-switch label="Auto-save draft"></sds-switch>
+              <sds-switch disabled label="Disabled switch"></sds-switch>
+            </div>
+          </div>
+
+          <hr class="sds-divider" style="margin: 0;" />
+
+          <div>
+            <div class="sublabel">checkbox variant</div>
+            <div class="sds-stack" style="gap: var(--sds-space-2);">
+              <sds-switch variant="checkbox" checked label="Include source maps"></sds-switch>
+              <sds-switch variant="checkbox" label="Keep Lit external"></sds-switch>
+              <sds-switch variant="checkbox" disabled checked label="Locked option"></sds-switch>
+            </div>
+          </div>
+        </div>
+        <span slot="footer" class="sds-mono sds-muted" id="switch-readout" style="font-size: var(--sds-text-xs);">
+          last change: none
+        </span>
+      </sds-panel>
+
+      <!-- Dialogs / Overlays -->
+      <sds-panel heading="&lt;sds-dialog&gt;" meta="native &lt;dialog&gt;">
+        <div class="sds-stack" style="gap: var(--sds-space-3);">
+          <p class="sds-muted" style="margin: 0; font-size: var(--sds-text-sm);">
+            Built on the native <code>&lt;dialog&gt;</code> element for focus trapping, <code>Escape</code> handling,
+            and top-layer stacking without external libraries.
+          </p>
           <div class="sds-row">
-            <sds-button variant="primary" id="open-contact">contact@seth.dev</sds-button>
-            <sds-button href="#notes">read notes</sds-button>
-            <sds-button variant="ghost">rss.xml</sds-button>
+            <sds-button variant="primary" id="open-dialog">open dialog</sds-button>
+            <sds-button id="open-static-dialog">static backdrop</sds-button>
           </div>
+        </div>
+        <span slot="footer" class="sds-mono sds-muted" id="dialog-readout" style="font-size: var(--sds-text-xs);">
+          last close reason: —
+        </span>
+      </sds-panel>
+    </div>
+
+    <!-- 4. Layout: Panels & Tabs -->
+    <div id="layout" class="section-grid">
+      <sds-panel heading="&lt;sds-panel&gt;" meta="status + slots" status="ok">
+        <sds-button slot="header-actions" size="sm" id="cycle-status">cycle led</sds-button>
+
+        <div class="sds-stack" style="gap: var(--sds-space-3);">
+          <p class="sds-muted" style="margin: 0; font-size: var(--sds-text-sm);">
+            Panels support an optional monospace titlebar, status LED (<code>ok</code>, <code>warn</code>,
+            <code>err</code>, <code>accent</code>, <code>idle</code>), header actions, and footer bar.
+          </p>
+
+          <sds-panel flat padding="sm" heading="nested flat panel" meta="flat · padding=sm">
+            <p class="sds-muted" style="margin: 0; font-size: var(--sds-text-xs);">
+              Pass <code>flat</code> when nesting a panel inside another panel to avoid stacked offset shadows.
+            </p>
+          </sds-panel>
+        </div>
+
+        <span slot="footer" class="sds-mono sds-muted" style="font-size: var(--sds-text-xs);">slot="footer"</span>
+        <sds-badge slot="footer" tone="ok" dot>ready</sds-badge>
+      </sds-panel>
+
+      <sds-panel heading="&lt;sds-tabs&gt;" meta="arrow-key nav">
+        <sds-tabs active="markup">
+          <sds-tab slot="tab" name="markup">markup</sds-tab>
+          <sds-tab slot="tab" name="keyboard">keyboard</sds-tab>
+          <sds-tab slot="tab" name="events">events</sds-tab>
+          <sds-tab slot="tab" name="locked" disabled>disabled</sds-tab>
+
+          <sds-tab-panel name="markup">
+            <pre class="code-box">&lt;sds-tabs active="one"&gt;
+  &lt;sds-tab slot="tab" name="one"&gt;one&lt;/sds-tab&gt;
+  &lt;sds-tab slot="tab" name="two"&gt;two&lt;/sds-tab&gt;
+  &lt;sds-tab-panel name="one"&gt;...&lt;/sds-tab-panel&gt;
+  &lt;sds-tab-panel name="two"&gt;...&lt;/sds-tab-panel&gt;
+&lt;/sds-tabs&gt;</pre>
+          </sds-tab-panel>
+
+          <sds-tab-panel name="keyboard">
+            <p class="sds-muted" style="margin: 0; font-size: var(--sds-text-sm);">
+              Focus any tab and use <code>ArrowLeft</code>, <code>ArrowRight</code>, <code>Home</code>, or
+              <code>End</code> to move between enabled tabs. Disabled tabs are automatically skipped.
+            </p>
+          </sds-tab-panel>
+
+          <sds-tab-panel name="events">
+            <p class="sds-muted" style="margin: 0; font-size: var(--sds-text-sm);">
+              Emits <code>sds-tab-change</code> with <code>{ detail: { name } }</code> whenever the active tab changes.
+            </p>
+          </sds-tab-panel>
+        </sds-tabs>
+      </sds-panel>
+    </div>
+
+    <!-- 5. Feedback, Badges, Stats & Tables -->
+    <div id="feedback" class="sds-stack">
+      <div class="section-grid">
+        <!-- Badges -->
+        <sds-panel heading="&lt;sds-badge&gt;" meta="tones · dot · bracketed">
+          <div class="sds-stack" style="gap: var(--sds-space-3);">
+            <div>
+              <div class="sublabel">boxed tones</div>
+              <div class="sds-row">
+                <sds-badge>neutral</sds-badge>
+                <sds-badge tone="accent">accent</sds-badge>
+                <sds-badge tone="ok">ok</sds-badge>
+                <sds-badge tone="warn">warn</sds-badge>
+                <sds-badge tone="err">err</sds-badge>
+              </div>
+            </div>
+
+            <div>
+              <div class="sublabel">with status dot</div>
+              <div class="sds-row">
+                <sds-badge dot>idle</sds-badge>
+                <sds-badge tone="accent" dot>syncing</sds-badge>
+                <sds-badge tone="ok" dot>active</sds-badge>
+                <sds-badge tone="warn" dot>degraded</sds-badge>
+                <sds-badge tone="err" dot>offline</sds-badge>
+              </div>
+            </div>
+
+            <div>
+              <div class="sublabel">bracketed index style</div>
+              <div class="sds-row">
+                <sds-badge bracketed>2026</sds-badge>
+                <sds-badge bracketed tone="accent">v1.0</sds-badge>
+                <sds-badge bracketed tone="ok">esm</sds-badge>
+                <sds-badge bracketed tone="warn">beta</sds-badge>
+              </div>
+            </div>
+          </div>
+        </sds-panel>
+
+        <!-- Callouts -->
+        <sds-panel heading="&lt;sds-callout&gt;" meta="info · ok · warn · err">
+          <sds-button slot="header-actions" size="sm" id="restore-callouts">restore</sds-button>
+          <div class="sds-stack" style="gap: var(--sds-space-2);">
+            <sds-callout tone="info" heading="info" dismissible>
+              Informational notice with a 3px accent rule and optional dismiss control.
+            </sds-callout>
+            <sds-callout tone="ok" heading="success">
+              Build completed with zero warnings.
+            </sds-callout>
+            <sds-callout tone="warn" heading="warning">
+              Compact density reduces panel and control padding.
+            </sds-callout>
+            <sds-callout tone="err" heading="error">
+              Action could not be completed. Check input fields.
+            </sds-callout>
+          </div>
+        </sds-panel>
+      </div>
+
+      <!-- Stats -->
+      <sds-panel heading="&lt;sds-stat&gt;" meta="tabular numerals">
+        <div class="stat-grid">
+          <sds-stat label="default" value="10" delta="core elements"></sds-stat>
+          <sds-stat label="accent" value="8.5 KB" delta="bundled sds.css" tone="accent"></sds-stat>
+          <sds-stat label="ok" value="99.9%" delta="+0.1% nominal" tone="ok"></sds-stat>
+          <sds-stat label="warn" value="142ms" delta="p95 threshold" tone="warn"></sds-stat>
+          <sds-stat label="err" value="2" delta="failed checks" tone="err"></sds-stat>
         </div>
       </sds-panel>
 
-      <!-- SERVICE DASHBOARD CONTEXT -->
-      <sds-panel id="services" heading="cluster.services" meta="sync 08s ago" status="ok">
-        <sds-button slot="header-actions" size="sm" id="reload-btn">reload</sds-button>
-
-        <sds-tabs active="overview">
-          <sds-tab slot="tab" name="overview">overview</sds-tab>
-          <sds-tab slot="tab" name="logs">logs</sds-tab>
-          <sds-tab slot="tab" name="config">config</sds-tab>
-
-          <sds-tab-panel name="overview">
-            <div class="sds-stack">
-              <div class="stats-row">
-                <sds-stat label="uptime" value="99.94%" tone="ok"></sds-stat>
-                <sds-stat label="median rtt" value="18ms"></sds-stat>
-                <sds-stat label="alerts" value="1 warn" tone="warn"></sds-stat>
-              </div>
-
-              <sds-input id="filter-input" prefix="grep:" placeholder="service or state..." clearable></sds-input>
-
-              <div class="sds-table-wrap">
-                <table class="sds-table">
-                  <thead>
-                    <tr>
-                      <th>service</th>
-                      <th>state</th>
-                      <th class="sds-num">rtt</th>
-                      <th class="sds-num">mem</th>
-                    </tr>
-                  </thead>
-                  <tbody id="svc-body"></tbody>
-                </table>
-              </div>
-            </div>
-          </sds-tab-panel>
-
-          <sds-tab-panel name="logs">
-            <pre class="sds-mono" style="margin: 0; font-size: var(--sds-text-xs); overflow-x: auto; padding: 0.75rem; background: var(--sds-surface-subtle); border: 1px solid var(--sds-border); border-radius: var(--sds-radius);">12:04:11Z [ok]   caddy-edge    GET /health 200 (11ms)
-12:04:14Z [ok]   postgres-16   checkpoint complete (3ms)
-12:04:18Z [warn] img-worker    queue depth=42 rtt=194ms
-12:04:22Z [err]  offsite-sync  heartbeat timeout (retry 3/5)</pre>
-          </sds-tab-panel>
-
-          <sds-tab-panel name="config">
-            <div class="sds-stack">
-              <sds-switch label="Maintenance mode" hint="Pauses alert notifications during deploys."></sds-switch>
-              <sds-switch variant="checkbox" checked label="Auto-refresh every 15s"></sds-switch>
-              <sds-input label="Health endpoint" prefix="https://" value="status.seth.dev/api/health" hint="Polled from edge worker."></sds-input>
-            </div>
-          </sds-tab-panel>
-        </sds-tabs>
-
-        <div slot="footer" class="sds-mono sds-muted" style="font-size: var(--sds-text-xs);">node: iad-01</div>
-        <div slot="footer" class="sds-row">
-          <sds-button size="sm" variant="danger">drain node</sds-button>
-          <sds-button size="sm" variant="primary" id="check-btn">run check</sds-button>
+      <!-- Dense Table Utility -->
+      <sds-panel heading=".sds-table — component catalog" meta="10 elements">
+        <div class="sds-table-wrap">
+          <table class="sds-table">
+            <thead>
+              <tr>
+                <th>element</th>
+                <th>module</th>
+                <th>role</th>
+                <th class="sds-num">form-associated</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>&lt;sds-nav&gt;</strong></td><td class="sds-muted">sds-nav.js</td><td>Unified top navigation bar</td><td class="sds-num">no</td></tr>
+              <tr><td><strong>&lt;sds-panel&gt;</strong></td><td class="sds-muted">sds-panel.js</td><td>Titlebar card / container</td><td class="sds-num">no</td></tr>
+              <tr><td><strong>&lt;sds-button&gt;</strong></td><td class="sds-muted">sds-button.js</td><td>Tactile button or anchor</td><td class="sds-num"><sds-badge tone="ok">yes</sds-badge></td></tr>
+              <tr><td><strong>&lt;sds-badge&gt;</strong></td><td class="sds-muted">sds-badge.js</td><td>Tag, version, or status pill</td><td class="sds-num">no</td></tr>
+              <tr><td><strong>&lt;sds-stat&gt;</strong></td><td class="sds-muted">sds-stat.js</td><td>Tabular KPI readout block</td><td class="sds-num">no</td></tr>
+              <tr><td><strong>&lt;sds-input&gt;</strong></td><td class="sds-muted">sds-input.js</td><td>Monospace text/filter input</td><td class="sds-num"><sds-badge tone="ok">yes</sds-badge></td></tr>
+              <tr><td><strong>&lt;sds-switch&gt;</strong></td><td class="sds-muted">sds-switch.js</td><td>Toggle switch or checkbox</td><td class="sds-num"><sds-badge tone="ok">yes</sds-badge></td></tr>
+              <tr><td><strong>&lt;sds-tabs&gt;</strong></td><td class="sds-muted">sds-tabs.js</td><td>Keyboard-navigable tabs + panels</td><td class="sds-num">no</td></tr>
+              <tr><td><strong>&lt;sds-callout&gt;</strong></td><td class="sds-muted">sds-callout.js</td><td>Semantic alert / notice banner</td><td class="sds-num">no</td></tr>
+              <tr><td><strong>&lt;sds-dialog&gt;</strong></td><td class="sds-muted">sds-dialog.js</td><td>Native modal dialog</td><td class="sds-num">no</td></tr>
+            </tbody>
+          </table>
         </div>
       </sds-panel>
     </div>
 
-    <!-- Modal Dialog -->
-    <sds-dialog id="contact-dialog" heading="contact.seth" meta="mailto">
-      <div class="sds-stack">
+    <footer class="page-footer">
+      <span>Seth Design System (SDS) · Glacier Slate + Crisp Offset</span>
+      <span>Lit 3 · JSDoc · Zero-Dependency System Typography</span>
+    </footer>
+
+    <!-- Standard Dialog -->
+    <sds-dialog id="demo-dialog" heading="example.dialog" meta="esc or backdrop">
+      <div class="sds-stack" style="gap: var(--sds-space-3);">
         <p class="sds-muted" style="margin: 0; font-size: var(--sds-text-sm);">
-          Send a note about engineering work, self-hosting, or web components.
+          Click outside, press <code>Escape</code>, or use the footer actions to close this dialog.
         </p>
-        <sds-input label="Your email" type="email" placeholder="you@example.com" required></sds-input>
-        <sds-input label="Subject" placeholder="Hello from the web"></sds-input>
+        <sds-input label="Label" placeholder="Enter a value..."></sds-input>
       </div>
-      <sds-button slot="footer" id="cancel-dialog">cancel</sds-button>
-      <sds-button slot="footer" variant="primary" id="send-dialog">send note</sds-button>
+      <sds-button slot="footer" id="dialog-cancel">cancel</sds-button>
+      <sds-button slot="footer" variant="primary" id="dialog-confirm">confirm</sds-button>
+    </sds-dialog>
+
+    <!-- Static Backdrop Dialog -->
+    <sds-dialog id="static-dialog" heading="confirm.action" meta="static-backdrop" static-backdrop>
+      <p class="sds-muted" style="margin: 0; font-size: var(--sds-text-sm);">
+        Clicking the backdrop will not dismiss this dialog because <code>static-backdrop</code> is set.
+      </p>
+      <sds-button slot="footer" id="static-close" variant="primary">understood</sds-button>
     </sds-dialog>
   </div>
 
   <script type="module">
-    const SERVICES = [
-      { name: 'caddy-edge', host: 'iad-01', state: 'online', tone: 'ok', rtt: '11ms', mem: '42M' },
-      { name: 'postgres-16', host: 'iad-01', state: 'online', tone: 'ok', rtt: '3ms', mem: '318M' },
-      { name: 'img-worker', host: 'ord-02', state: 'degraded', tone: 'warn', rtt: '194ms', mem: '612M' },
-      { name: 'offsite-sync', host: 'sfo-01', state: 'stalled', tone: 'err', rtt: '—', mem: '18M' }
+    const SWATCHES = [
+      '--sds-bg',
+      '--sds-dot',
+      '--sds-surface',
+      '--sds-surface-subtle',
+      '--sds-surface-header',
+      '--sds-border',
+      '--sds-border-strong',
+      '--sds-text',
+      '--sds-text-muted',
+      '--sds-accent',
+      '--sds-link',
+      '--sds-link-visited',
+      '--sds-ok',
+      '--sds-warn',
+      '--sds-err',
     ];
 
-    const tbody = document.getElementById('svc-body');
-    function renderTable(query = '') {
-      const q = query.trim().toLowerCase();
-      const list = SERVICES.filter(s => !q || s.name.includes(q) || s.host.includes(q) || s.state.includes(q));
-      tbody.innerHTML = list.map(s => `
-        <tr>
-          <td><strong>${s.name}</strong> <span class="sds-muted">@${s.host}</span></td>
-          <td><sds-badge tone="${s.tone}" dot>${s.state}</sds-badge></td>
-          <td class="sds-num">${s.rtt}</td>
-          <td class="sds-num sds-muted">${s.mem}</td>
-        </tr>
-      `).join('') || '<tr><td colspan="4" class="sds-muted" style="text-align:center;">no matching services</td></tr>';
+    function renderSwatches() {
+      const styles = getComputedStyle(document.documentElement);
+      const grid = document.getElementById('swatch-grid');
+      grid.innerHTML = SWATCHES.map((token) => {
+        const val = styles.getPropertyValue(token).trim();
+        return `
+          <div class="swatch">
+            <span class="swatch-chip" style="background: var(${token});"></span>
+            <div class="swatch-meta">
+              <div class="swatch-name">${token.replace('--sds-', '')}</div>
+              <div class="swatch-val">${val}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
-    renderTable();
 
-    document.getElementById('filter-input').addEventListener('sds-input', (e) => renderTable(e.detail.value));
-
+    // Theme & Density toggles
     const themeBtn = document.getElementById('theme-btn');
     themeBtn.addEventListener('click', () => {
       const root = document.documentElement;
       const next = root.getAttribute('data-sds-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-sds-theme', next);
       themeBtn.textContent = `theme: ${next}`;
+      requestAnimationFrame(renderSwatches);
     });
 
     const densityBtn = document.getElementById('density-btn');
@@ -232,15 +545,64 @@
       densityBtn.textContent = `density: ${compact ? 'normal' : 'compact'}`;
     });
 
-    const dialog = document.getElementById('contact-dialog');
-    document.getElementById('open-contact').addEventListener('click', () => dialog.show());
-    document.getElementById('cancel-dialog').addEventListener('click', () => dialog.close('cancel'));
-    document.getElementById('send-dialog').addEventListener('click', () => dialog.close('submit'));
+    // Interactive Button readout
+    let clicks = 0;
+    const clickReadout = document.getElementById('click-readout');
+    document.getElementById('click-demo').addEventListener('click', () => {
+      clicks += 1;
+      clickReadout.textContent = `clicked default button ${clicks} ${clicks === 1 ? 'time' : 'times'}`;
+    });
 
-    const svcPanel = document.getElementById('services');
-    const bumpSync = () => { svcPanel.meta = 'sync just now'; };
-    document.getElementById('reload-btn').addEventListener('click', bumpSync);
-    document.getElementById('check-btn').addEventListener('click', bumpSync);
+    // Interactive Input readout
+    const inputReadout = document.getElementById('input-readout');
+    document.getElementById('demo-input').addEventListener('sds-input', (e) => {
+      inputReadout.textContent = `value: ${JSON.stringify(e.detail.value)}`;
+    });
+
+    // Interactive Switch readout
+    const switchReadout = document.getElementById('switch-readout');
+    document.getElementById('controls').addEventListener('sds-change', (e) => {
+      if (e.target && e.target.tagName === 'SDS-SWITCH') {
+        switchReadout.textContent = `"${e.target.label}" → ${e.detail.checked}`;
+      }
+    });
+
+    // Panel LED cycle
+    const tones = ['ok', 'warn', 'err', 'accent', 'idle'];
+    let toneIdx = 0;
+    const panelBtn = document.getElementById('cycle-status');
+    panelBtn.addEventListener('click', () => {
+      toneIdx = (toneIdx + 1) % tones.length;
+      const panel = panelBtn.closest('sds-panel');
+      if (panel) panel.status = tones[toneIdx];
+    });
+
+    // Restore dismissed callouts
+    document.getElementById('restore-callouts').addEventListener('click', () => {
+      document.querySelectorAll('sds-callout[hidden]').forEach((el) => {
+        el.hidden = false;
+      });
+    });
+
+    // Dialogs
+    const dialogReadout = document.getElementById('dialog-readout');
+    const demoDialog = document.getElementById('demo-dialog');
+    const staticDialog = document.getElementById('static-dialog');
+
+    document.getElementById('open-dialog').addEventListener('click', () => demoDialog.show());
+    document.getElementById('dialog-cancel').addEventListener('click', () => demoDialog.close('cancel'));
+    document.getElementById('dialog-confirm').addEventListener('click', () => demoDialog.close('confirm'));
+    demoDialog.addEventListener('sds-close', (e) => {
+      dialogReadout.textContent = `last close reason: ${e.detail.reason}`;
+    });
+
+    document.getElementById('open-static-dialog').addEventListener('click', () => staticDialog.show());
+    document.getElementById('static-close').addEventListener('click', () => staticDialog.close('understood'));
+    staticDialog.addEventListener('sds-close', (e) => {
+      dialogReadout.textContent = `last close reason: ${e.detail.reason} (static)`;
+    });
+
+    renderSwatches();
   </script>
 </body>
 </html>
