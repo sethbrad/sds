@@ -149,7 +149,7 @@ async function buildAndCopy(requested) {
   } catch {
     console.error(
       `esbuild is not installed in ${REPO_ROOT}.\n` +
-        `Run "npm install" inside ${REPO_ROOT} once to enable bundled builds, or pass --source to copy raw files.`
+        `Run "pnpm install" inside ${REPO_ROOT} once to enable bundled builds, or pass --source to copy raw files.`
     );
     process.exit(1);
   }

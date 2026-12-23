@@ -21,12 +21,13 @@ sds/
 
 ## Syncing Across Devices (Antigravity)
 
-Clone this repo on any machine (Windows, macOS, or Linux), install build dependencies once, and point Antigravity at `skills/`:
+Clone this repo on any machine (Windows, macOS, or Linux), install build dependencies once with `pnpm` (managed via Corepack), and point Antigravity at `skills/`:
 
 ```bash
 git clone <your-repo-url> ~/sds
 cd ~/sds
-npm install
+corepack enable
+pnpm install
 ```
 
 Then add (or merge into) `~/.gemini/config/skills.json`:

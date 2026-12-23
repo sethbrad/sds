@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.30.1",
   "description": "Seth Design System (SDS) — subtle old-internet visual language, Lit 3 + JSDoc Web Components, and Antigravity skill.",
   "scripts": {
     "build": "node skills/sds/scripts/copy-sds.mjs ./dist",
