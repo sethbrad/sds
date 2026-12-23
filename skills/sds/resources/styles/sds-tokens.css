@@ -1,0 +1,218 @@
+/**
+ * Seth Design System (SDS) — Design Tokens
+ * Direction: Glacier Slate (cool blue-tinted neutrals) + Crisp Offset
+ * Typography: Zero-dependency system stacks (monospace headers/controls, clean sans prose)
+ *
+ * Theme switching:
+ * - Automatic via prefers-color-scheme when no [data-sds-theme] is set
+ * - Explicit override via [data-sds-theme="light"] or [data-sds-theme="dark"] on <html> or any container
+ * - Optional compact density via [data-sds-density="compact"] (ideal for service dashboards)
+ */
+
+:root {
+  /* ---- 1. Primitives: Glacier Slate Ramp ---- */
+  --sds-glacier-50: #f8fafc;
+  --sds-glacier-100: #eef2f6;
+  --sds-glacier-150: #e5ecf2;
+  --sds-glacier-200: #dde6ee;
+  --sds-glacier-300: #c2cdd9;
+  --sds-glacier-400: #b3c2d1;
+  --sds-glacier-500: #6b7f94;
+  --sds-glacier-600: #4a5d70;
+  --sds-glacier-700: #2b3b4c;
+  --sds-glacier-800: #1c2733;
+  --sds-glacier-850: #1a232d;
+  --sds-glacier-900: #141b23;
+  --sds-glacier-950: #0e1319;
+  --sds-glacier-980: #05080b;
+
+  /* ---- 2. Typography (Zero-Dependency System Stacks) ---- */
+  --sds-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --sds-font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --sds-text-xs: 0.75rem;    /* 12px */
+  --sds-text-sm: 0.875rem;   /* 14px */
+  --sds-text-base: 0.9375rem;/* 15px */
+  --sds-text-lg: 1.125rem;   /* 18px */
+  --sds-text-xl: 1.375rem;   /* 22px */
+  --sds-text-2xl: 1.75rem;   /* 28px */
+
+  --sds-leading-tight: 1.25;
+  --sds-leading-snug: 1.4;
+  --sds-leading-normal: 1.6;
+
+  /* ---- 3. Spacing & Density ---- */
+  --sds-space-1: 0.25rem;    /* 4px */
+  --sds-space-2: 0.5rem;     /* 8px */
+  --sds-space-3: 0.75rem;    /* 12px */
+  --sds-space-4: 1rem;       /* 16px */
+  --sds-space-5: 1.25rem;    /* 20px */
+  --sds-space-6: 1.5rem;     /* 24px */
+  --sds-space-8: 2rem;       /* 32px */
+
+  --sds-panel-pad: var(--sds-space-4);
+  --sds-control-py: 0.375rem;
+  --sds-control-px: 0.75rem;
+
+  /* ---- 4. Shape, Borders & Dotted Grid ---- */
+  --sds-radius: 2px;
+  --sds-border-width: 1px;
+  --sds-dot-size: 1px;
+  --sds-dot-gap: 16px;
+
+  /* ---- 5. Motion ---- */
+  --sds-duration-press: 60ms;
+  --sds-duration-fast: 120ms;
+  --sds-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- 6. Semantic Tokens (Light Default) ---- */
+  color-scheme: light;
+  --sds-bg: var(--sds-glacier-100);
+  --sds-dot: var(--sds-glacier-300);
+  --sds-surface: var(--sds-glacier-50);
+  --sds-surface-subtle: var(--sds-glacier-150);
+  --sds-surface-header: var(--sds-glacier-200);
+
+  --sds-border: var(--sds-glacier-400);
+  --sds-border-strong: var(--sds-glacier-500);
+  --sds-shadow-color: #2b3b4d;
+
+  --sds-text: #131d27;
+  --sds-text-muted: var(--sds-glacier-600);
+
+  --sds-accent: #0f5ea8;
+  --sds-accent-hover: #0b4b88;
+  --sds-accent-fg: #f8fafc;
+  --sds-accent-subtle: #e0eefb;
+
+  --sds-link: #0f5ea8;
+  --sds-link-visited: #5243a8;
+
+  --sds-ok: #137a55;
+  --sds-ok-subtle: #dff3eb;
+  --sds-warn: #a86008;
+  --sds-warn-subtle: #fbf0dc;
+  --sds-err: #be2633;
+  --sds-err-subtle: #fbe3e5;
+
+  /* ---- 7. Crisp Offset Elevation & Focus ---- */
+  --sds-shadow-panel: 2px 2px 0 color-mix(in srgb, var(--sds-shadow-color) 24%, transparent);
+  --sds-shadow-control: 2px 2px 0 var(--sds-border-strong);
+  --sds-shadow-control-primary: 2px 2px 0 var(--sds-shadow-color);
+  --sds-shadow-control-active: 0px 0px 0 transparent;
+  --sds-shadow-inset: inset 0 1px 2px color-mix(in srgb, var(--sds-shadow-color) 12%, transparent);
+  --sds-press-x: 2px;
+  --sds-press-y: 2px;
+
+  --sds-focus-outline: 2px dotted var(--sds-accent);
+  --sds-focus-offset: 2px;
+}
+
+/* Explicit Light Scope (for nested previews or toggling) */
+[data-sds-theme='light'] {
+  color-scheme: light;
+  --sds-bg: var(--sds-glacier-100);
+  --sds-dot: var(--sds-glacier-300);
+  --sds-surface: var(--sds-glacier-50);
+  --sds-surface-subtle: var(--sds-glacier-150);
+  --sds-surface-header: var(--sds-glacier-200);
+  --sds-border: var(--sds-glacier-400);
+  --sds-border-strong: var(--sds-glacier-500);
+  --sds-shadow-color: #2b3b4d;
+  --sds-text: #131d27;
+  --sds-text-muted: var(--sds-glacier-600);
+  --sds-accent: #0f5ea8;
+  --sds-accent-hover: #0b4b88;
+  --sds-accent-fg: #f8fafc;
+  --sds-accent-subtle: #e0eefb;
+  --sds-link: #0f5ea8;
+  --sds-link-visited: #5243a8;
+  --sds-ok: #137a55;
+  --sds-ok-subtle: #dff3eb;
+  --sds-warn: #a86008;
+  --sds-warn-subtle: #fbf0dc;
+  --sds-err: #be2633;
+  --sds-err-subtle: #fbe3e5;
+  --sds-shadow-panel: 2px 2px 0 color-mix(in srgb, var(--sds-shadow-color) 24%, transparent);
+  --sds-shadow-control: 2px 2px 0 var(--sds-border-strong);
+  --sds-shadow-control-primary: 2px 2px 0 var(--sds-shadow-color);
+  --sds-shadow-inset: inset 0 1px 2px color-mix(in srgb, var(--sds-shadow-color) 12%, transparent);
+}
+
+/* Explicit Dark Scope */
+[data-sds-theme='dark'] {
+  color-scheme: dark;
+  --sds-bg: var(--sds-glacier-950);
+  --sds-dot: #202c38;
+  --sds-surface: var(--sds-glacier-900);
+  --sds-surface-subtle: var(--sds-glacier-850);
+  --sds-surface-header: var(--sds-glacier-800);
+  --sds-border: var(--sds-glacier-700);
+  --sds-border-strong: #4f6882;
+  --sds-shadow-color: var(--sds-glacier-980);
+  --sds-text: #e2eaf2;
+  --sds-text-muted: #8ba0b5;
+  --sds-accent: #4da3f5;
+  --sds-accent-hover: #73b8fa;
+  --sds-accent-fg: #0a1118;
+  --sds-accent-subtle: #14273b;
+  --sds-link: #68b2f8;
+  --sds-link-visited: #a79af5;
+  --sds-ok: #38d39f;
+  --sds-ok-subtle: #112c24;
+  --sds-warn: #f2b84b;
+  --sds-warn-subtle: #2e2412;
+  --sds-err: #f26b74;
+  --sds-err-subtle: #31161a;
+  --sds-shadow-panel: 2px 2px 0 color-mix(in srgb, var(--sds-shadow-color) 75%, transparent);
+  --sds-shadow-control: 2px 2px 0 var(--sds-shadow-color);
+  --sds-shadow-control-primary: 2px 2px 0 var(--sds-shadow-color);
+  --sds-shadow-inset: inset 0 1px 2px color-mix(in srgb, var(--sds-shadow-color) 55%, transparent);
+}
+
+/* Automatic OS Dark Mode (when not explicitly forced to light) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-sds-theme='light']) {
+    color-scheme: dark;
+    --sds-bg: var(--sds-glacier-950);
+    --sds-dot: #202c38;
+    --sds-surface: var(--sds-glacier-900);
+    --sds-surface-subtle: var(--sds-glacier-850);
+    --sds-surface-header: var(--sds-glacier-800);
+    --sds-border: var(--sds-glacier-700);
+    --sds-border-strong: #4f6882;
+    --sds-shadow-color: var(--sds-glacier-980);
+    --sds-text: #e2eaf2;
+    --sds-text-muted: #8ba0b5;
+    --sds-accent: #4da3f5;
+    --sds-accent-hover: #73b8fa;
+    --sds-accent-fg: #0a1118;
+    --sds-accent-subtle: #14273b;
+    --sds-link: #68b2f8;
+    --sds-link-visited: #a79af5;
+    --sds-ok: #38d39f;
+    --sds-ok-subtle: #112c24;
+    --sds-warn: #f2b84b;
+    --sds-warn-subtle: #2e2412;
+    --sds-err: #f26b74;
+    --sds-err-subtle: #31161a;
+    --sds-shadow-panel: 2px 2px 0 color-mix(in srgb, var(--sds-shadow-color) 75%, transparent);
+    --sds-shadow-control: 2px 2px 0 var(--sds-shadow-color);
+    --sds-shadow-control-primary: 2px 2px 0 var(--sds-shadow-color);
+    --sds-shadow-inset: inset 0 1px 2px color-mix(in srgb, var(--sds-shadow-color) 55%, transparent);
+  }
+}
+
+/* Compact Density Mode (for dense service dashboards) */
+[data-sds-density='compact'] {
+  --sds-panel-pad: var(--sds-space-3);
+  --sds-control-py: 0.25rem;
+  --sds-control-px: 0.625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sds-duration-press: 0ms;
+    --sds-duration-fast: 0ms;
+  }
+}

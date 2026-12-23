@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-sds-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDS — Seth Design System Showcase</title>
+
+  <!-- 1. SDS Styles (zero build step) -->
+  <link rel="stylesheet" href="../resources/styles/sds-tokens.css" />
+  <link rel="stylesheet" href="../resources/styles/sds-base.css" />
+
+  <!-- 2. Zero-build import map for Lit (swap to local bundler when using Vite/npm) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "lit": "https://cdn.jsdelivr.net/npm/lit@3/+esm"
+      }
+    }
+  </script>
+  <script type="module" src="../resources/components/index.js"></script>
+
+  <style>
+    .demo-layout {
+      display: grid;
+      gap: var(--sds-space-5);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      align-items: start;
+    }
+    .stats-row {
+      display: grid;
+      gap: var(--sds-space-2);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .index-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--sds-space-3);
+      padding: var(--sds-space-2) 0;
+      border-bottom: 1px solid var(--sds-border);
+    }
+    .index-row:last-child {
+      border-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="sds-container sds-stack">
+    <!-- Shared Unified Navigation -->
+    <sds-nav brand="seth.dev" href="#top" status-label="all systems nominal" status-tone="ok">
+      <a href="#portfolio" aria-current="page">portfolio</a>
+      <a href="#services">services</a>
+      <a href="#notes">notes</a>
+      <sds-button slot="actions" size="sm" id="theme-btn">theme: light</sds-button>
+      <sds-button slot="actions" size="sm" id="density-btn">density: normal</sds-button>
+    </sds-nav>
+
+    <sds-callout tone="info" heading="sds v1.0 · glacier slate + crisp offset" dismissible>
+      Both your portfolio and service dashboard share the same <code>sds-tokens.css</code>, dotted canvas,
+      monospace headers, and <code>&lt;sds-*&gt;</code> Lit elements.
+    </sds-callout>
+
+    <!-- Portfolio + Service Dashboard Side-by-Side -->
+    <div class="demo-layout">
+      <!-- PORTFOLIO CONTEXT -->
+      <sds-panel id="portfolio" heading="README.md — portfolio" meta="rev 2026.12">
+        <div class="sds-stack">
+          <div>
+            <div class="sds-eyebrow">// hello</div>
+            <h1 style="margin-top: 0.25rem;">Seth — systems &amp; web engineer.</h1>
+            <p class="sds-muted" style="margin: 0.5rem 0 0;">
+              Building durable web tools, small Lit components, and self-hosted services. Browse
+              <a href="#work">selected work</a> or jump to the <a href="#services">service monitor</a>.
+            </p>
+          </div>
+
+          <hr class="sds-divider" />
+
+          <div id="work">
+            <div class="sds-row" style="justify-content: space-between; margin-bottom: 0.35rem;">
+              <span class="sds-mono sds-muted" style="font-size: var(--sds-text-xs);">INDEX · SELECTED WORK</span>
+              <sds-badge bracketed>03</sds-badge>
+            </div>
+
+            <div class="index-row">
+              <div>
+                <a href="#sds" class="sds-mono" style="font-size: var(--sds-text-xs); font-weight: 600;">sds-elements</a>
+                <div class="sds-muted" style="font-size: var(--sds-text-xs);">Zero-dependency Lit + JSDoc design system.</div>
+              </div>
+              <sds-badge tone="ok" dot>active</sds-badge>
+            </div>
+
+            <div class="index-row">
+              <div>
+                <a href="#dash" class="sds-mono" style="font-size: var(--sds-text-xs); font-weight: 600;">service-dash</a>
+                <div class="sds-muted" style="font-size: var(--sds-text-xs);">Homelab &amp; production health monitor.</div>
+              </div>
+              <sds-badge tone="accent">v2.4</sds-badge>
+            </div>
+
+            <div class="index-row">
+              <div>
+                <a href="#bookmarks" class="sds-mono" style="font-size: var(--sds-text-xs); font-weight: 600;">bookmarks.txt</a>
+                <div class="sds-muted" style="font-size: var(--sds-text-xs);">Plain-text web directory &amp; RSS reader.</div>
+              </div>
+              <sds-badge bracketed>2025</sds-badge>
+            </div>
+          </div>
+
+          <div class="sds-row">
+            <sds-button variant="primary" id="open-contact">contact@seth.dev</sds-button>
+            <sds-button href="#notes">read notes</sds-button>
+            <sds-button variant="ghost">rss.xml</sds-button>
+          </div>
+        </div>
+      </sds-panel>
+
+      <!-- SERVICE DASHBOARD CONTEXT -->
+      <sds-panel id="services" heading="cluster.services" meta="sync 08s ago" status="ok">
+        <sds-button slot="header-actions" size="sm" id="reload-btn">reload</sds-button>
+
+        <sds-tabs active="overview">
+          <sds-tab slot="tab" name="overview">overview</sds-tab>
+          <sds-tab slot="tab" name="logs">logs</sds-tab>
+          <sds-tab slot="tab" name="config">config</sds-tab>
+
+          <sds-tab-panel name="overview">
+            <div class="sds-stack">
+              <div class="stats-row">
+                <sds-stat label="uptime" value="99.94%" tone="ok"></sds-stat>
+                <sds-stat label="median rtt" value="18ms"></sds-stat>
+                <sds-stat label="alerts" value="1 warn" tone="warn"></sds-stat>
+              </div>
+
+              <sds-input id="filter-input" prefix="grep:" placeholder="service or state..." clearable></sds-input>
+
+              <div class="sds-table-wrap">
+                <table class="sds-table">
+                  <thead>
+                    <tr>
+                      <th>service</th>
+                      <th>state</th>
+                      <th class="sds-num">rtt</th>
+                      <th class="sds-num">mem</th>
+                    </tr>
+                  </thead>
+                  <tbody id="svc-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </sds-tab-panel>
+
+          <sds-tab-panel name="logs">
+            <pre class="sds-mono" style="margin: 0; font-size: var(--sds-text-xs); overflow-x: auto; padding: 0.75rem; background: var(--sds-surface-subtle); border: 1px solid var(--sds-border); border-radius: var(--sds-radius);">12:04:11Z [ok]   caddy-edge    GET /health 200 (11ms)
+12:04:14Z [ok]   postgres-16   checkpoint complete (3ms)
+12:04:18Z [warn] img-worker    queue depth=42 rtt=194ms
+12:04:22Z [err]  offsite-sync  heartbeat timeout (retry 3/5)</pre>
+          </sds-tab-panel>
+
+          <sds-tab-panel name="config">
+            <div class="sds-stack">
+              <sds-switch label="Maintenance mode" hint="Pauses alert notifications during deploys."></sds-switch>
+              <sds-switch variant="checkbox" checked label="Auto-refresh every 15s"></sds-switch>
+              <sds-input label="Health endpoint" prefix="https://" value="status.seth.dev/api/health" hint="Polled from edge worker."></sds-input>
+            </div>
+          </sds-tab-panel>
+        </sds-tabs>
+
+        <div slot="footer" class="sds-mono sds-muted" style="font-size: var(--sds-text-xs);">node: iad-01</div>
+        <div slot="footer" class="sds-row">
+          <sds-button size="sm" variant="danger">drain node</sds-button>
+          <sds-button size="sm" variant="primary" id="check-btn">run check</sds-button>
+        </div>
+      </sds-panel>
+    </div>
+
+    <!-- Modal Dialog -->
+    <sds-dialog id="contact-dialog" heading="contact.seth" meta="mailto">
+      <div class="sds-stack">
+        <p class="sds-muted" style="margin: 0; font-size: var(--sds-text-sm);">
+          Send a note about engineering work, self-hosting, or web components.
+        </p>
+        <sds-input label="Your email" type="email" placeholder="you@example.com" required></sds-input>
+        <sds-input label="Subject" placeholder="Hello from the web"></sds-input>
+      </div>
+      <sds-button slot="footer" id="cancel-dialog">cancel</sds-button>
+      <sds-button slot="footer" variant="primary" id="send-dialog">send note</sds-button>
+    </sds-dialog>
+  </div>
+
+  <script type="module">
+    const SERVICES = [
+      { name: 'caddy-edge', host: 'iad-01', state: 'online', tone: 'ok', rtt: '11ms', mem: '42M' },
+      { name: 'postgres-16', host: 'iad-01', state: 'online', tone: 'ok', rtt: '3ms', mem: '318M' },
+      { name: 'img-worker', host: 'ord-02', state: 'degraded', tone: 'warn', rtt: '194ms', mem: '612M' },
+      { name: 'offsite-sync', host: 'sfo-01', state: 'stalled', tone: 'err', rtt: '—', mem: '18M' }
+    ];
+
+    const tbody = document.getElementById('svc-body');
+    function renderTable(query = '') {
+      const q = query.trim().toLowerCase();
+      const list = SERVICES.filter(s => !q || s.name.includes(q) || s.host.includes(q) || s.state.includes(q));
+      tbody.innerHTML = list.map(s => `
+        <tr>
+          <td><strong>${s.name}</strong> <span class="sds-muted">@${s.host}</span></td>
+          <td><sds-badge tone="${s.tone}" dot>${s.state}</sds-badge></td>
+          <td class="sds-num">${s.rtt}</td>
+          <td class="sds-num sds-muted">${s.mem}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="4" class="sds-muted" style="text-align:center;">no matching services</td></tr>';
+    }
+    renderTable();
+
+    document.getElementById('filter-input').addEventListener('sds-input', (e) => renderTable(e.detail.value));
+
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-sds-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-sds-theme', next);
+      themeBtn.textContent = `theme: ${next}`;
+    });
+
+    const densityBtn = document.getElementById('density-btn');
+    densityBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const compact = root.getAttribute('data-sds-density') === 'compact';
+      if (compact) root.removeAttribute('data-sds-density');
+      else root.setAttribute('data-sds-density', 'compact');
+      densityBtn.textContent = `density: ${compact ? 'normal' : 'compact'}`;
+    });
+
+    const dialog = document.getElementById('contact-dialog');
+    document.getElementById('open-contact').addEventListener('click', () => dialog.show());
+    document.getElementById('cancel-dialog').addEventListener('click', () => dialog.close('cancel'));
+    document.getElementById('send-dialog').addEventListener('click', () => dialog.close('submit'));
+
+    const svcPanel = document.getElementById('services');
+    const bumpSync = () => { svcPanel.meta = 'sync just now'; };
+    document.getElementById('reload-btn').addEventListener('click', bumpSync);
+    document.getElementById('check-btn').addEventListener('click', bumpSync);
+  </script>
+</body>
+</html>

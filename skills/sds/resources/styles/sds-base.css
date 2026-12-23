@@ -1,0 +1,212 @@
+/**
+ * Seth Design System (SDS) — Base Page & Light-DOM Utilities
+ * Load after sds-tokens.css. Provides the dotted canvas, monospace headings,
+ * classic underlined links, dashed dividers, and dense tabular tables.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body,
+.sds-canvas {
+  font-family: var(--sds-font-sans);
+  font-size: var(--sds-text-base);
+  line-height: var(--sds-leading-normal);
+  color: var(--sds-text);
+  background-color: var(--sds-bg);
+  background-image: radial-gradient(var(--sds-dot) var(--sds-dot-size), transparent var(--sds-dot-size));
+  background-size: var(--sds-dot-gap) var(--sds-dot-gap);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Layout Container ---- */
+.sds-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: var(--sds-space-5) var(--sds-space-4);
+}
+
+.sds-container--narrow {
+  max-width: 760px;
+}
+
+.sds-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-4);
+}
+
+.sds-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sds-space-2);
+}
+
+.sds-grid {
+  display: grid;
+  gap: var(--sds-space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+/* ---- Monospace Headings & Utility Type ---- */
+h1,
+h2,
+h3,
+h4,
+.sds-heading {
+  font-family: var(--sds-font-mono);
+  color: var(--sds-text);
+  line-height: var(--sds-leading-tight);
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 { font-size: var(--sds-text-2xl); }
+h2 { font-size: var(--sds-text-xl); }
+h3 { font-size: var(--sds-text-lg); }
+h4 { font-size: var(--sds-text-sm); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.sds-eyebrow {
+  font-family: var(--sds-font-mono);
+  font-size: var(--sds-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sds-accent);
+}
+
+.sds-mono {
+  font-family: var(--sds-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sds-muted {
+  color: var(--sds-text-muted);
+}
+
+.sds-prose {
+  max-width: 65ch;
+}
+
+.sds-prose p {
+  margin: 0 0 var(--sds-space-3);
+}
+
+.sds-prose code {
+  font-family: var(--sds-font-mono);
+  font-size: 0.88em;
+  padding: 0.08em 0.35em;
+  background: var(--sds-surface-subtle);
+  border: 1px solid var(--sds-border);
+  border-radius: var(--sds-radius);
+}
+
+/* ---- Classic Underlined Links ---- */
+a,
+.sds-link {
+  color: var(--sds-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:visited,
+.sds-link:visited {
+  color: var(--sds-link-visited);
+}
+
+a:hover,
+.sds-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+.sds-link:focus-visible {
+  outline: var(--sds-focus-outline);
+  outline-offset: var(--sds-focus-offset);
+}
+
+/* ---- Dashed & Hairline Dividers ---- */
+hr,
+.sds-divider {
+  border: 0;
+  border-top: 1px dashed var(--sds-border);
+  margin: var(--sds-space-4) 0;
+}
+
+.sds-divider--solid {
+  border-top-style: solid;
+}
+
+/* ---- Dense Service / Index Tables ---- */
+.sds-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--sds-border);
+  border-radius: var(--sds-radius);
+  background: var(--sds-surface);
+}
+
+.sds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sds-font-mono);
+  font-size: var(--sds-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.sds-table th {
+  background: var(--sds-surface-subtle);
+  color: var(--sds-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid var(--sds-border);
+  white-space: nowrap;
+}
+
+.sds-table td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--sds-border);
+  color: var(--sds-text);
+  vertical-align: middle;
+}
+
+.sds-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sds-table tbody tr:hover td {
+  background: var(--sds-surface-subtle);
+}
+
+.sds-table .sds-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---- Screen Reader Utility ---- */
+.sds-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

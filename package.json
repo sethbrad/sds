@@ -1,0 +1,17 @@
+{
+  "name": "sds",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Seth Design System (SDS) — subtle old-internet visual language, Lit 3 + JSDoc Web Components, and Antigravity skill.",
+  "scripts": {
+    "build": "node skills/sds/scripts/copy-sds.mjs ./dist",
+    "copy": "node skills/sds/scripts/copy-sds.mjs"
+  },
+  "dependencies": {
+    "lit": "^3.2.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
