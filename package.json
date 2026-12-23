@@ -7,6 +7,7 @@
   "description": "Seth Design System (SDS) — subtle old-internet visual language, Lit 3 + JSDoc Web Components, and Antigravity skill.",
   "scripts": {
     "build": "node skills/sds/scripts/copy-sds.mjs ./dist",
+    "build:site": "node scripts/build-site.mjs",
     "copy": "node skills/sds/scripts/copy-sds.mjs"
   },
   "dependencies": {

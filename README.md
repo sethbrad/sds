@@ -4,11 +4,17 @@ A subtle old-internet design system (**Glacier Slate** cool blue grading + **Cri
 
 Built for visual consistency between Seth's **portfolio** and **service dashboard**.
 
+- **Live Showcase**: [https://sethbrad.github.io/sds/](https://sethbrad.github.io/sds/)
+
 ## Repo Layout
 
 ```text
 sds/
 ├── package.json              # lit + esbuild for single-file consumer bundles
+├── scripts/
+│   └── build-site.mjs        # Builds static GitHub Pages showcase (zero CDN)
+├── .github/workflows/
+│   └── pages.yml             # Auto-deploys showcase to GitHub Pages on push
 └── skills/
     └── sds/                  # Antigravity skill root
         ├── SKILL.md
@@ -24,7 +30,7 @@ sds/
 Clone this repo on any machine (Windows, macOS, or Linux), install build dependencies once with `pnpm` (managed via Corepack), and point Antigravity at `skills/`:
 
 ```bash
-git clone <your-repo-url> ~/sds
+git clone https://github.com/sethbrad/sds.git ~/sds
 cd ~/sds
 corepack enable
 pnpm install
