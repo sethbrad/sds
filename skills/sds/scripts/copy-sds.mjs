@@ -5,7 +5,7 @@
  *
  * By default, bundles CSS (tokens + base) into a single `sds.css` and Lit components
  * (with Lit bundled in) into a single tree-shaken `sds.js` via esbuild—so consumers
- * only receive two clean files instead of a list of loose JS modules.
+ * only receive two clean files stamped with the exact SDS version and commit SHA.
  *
  * Usage:
  *   node copy-sds.mjs <target-dir> [options]
@@ -21,6 +21,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -59,6 +60,30 @@ if (!targetArg || args.includes('--help') || args.includes('-h')) {
 }
 
 const targetDir = path.resolve(process.cwd(), targetArg);
+
+/**
+ * Reads SDS SemVer version from repo package.json and optional short git SHA.
+ * @returns {{ version: string, sha: string }}
+ */
+function readVersionInfo() {
+  let version = '0.0.0';
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
+    if (pkg.version) version = String(pkg.version);
+  } catch {
+    // fallback if run outside repo
+  }
+  let sha = '';
+  try {
+    sha = execFileSync('git', ['-C', REPO_ROOT, 'rev-parse', '--short', 'HEAD'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+  } catch {
+    // non-git environment
+  }
+  return { version, sha };
+}
 
 /**
  * Parse and validate requested component names from `--components=...`.
@@ -155,6 +180,8 @@ async function buildAndCopy(requested) {
   }
 
   fs.mkdirSync(targetDir, { recursive: true });
+  const { version, sha } = readVersionInfo();
+  const verStamp = sha ? `SDS v${version} (${sha})` : `SDS v${version}`;
   const minify = !noMinify;
   const outputs = [];
 
@@ -171,6 +198,7 @@ async function buildAndCopy(requested) {
     minify,
     sourcemap,
     legalComments: 'none',
+    banner: { css: `/* ${verStamp} */` },
     outfile: cssOut,
   });
   outputs.push(`sds.css (${formatSize(cssOut)})`);
@@ -179,12 +207,15 @@ async function buildAndCopy(requested) {
   // 2. Build single tree-shaken sds.js
   if (!stylesOnly) {
     const jsOut = path.join(targetDir, 'sds.js');
+    const modeLabel = externalLit ? 'lit external' : 'lit bundled';
+    const scopeLabel = requested ? requested.join(',') : 'all';
     const entryContents = requested
       ? [
+          `export const SDS_VERSION = ${JSON.stringify(version)};`,
           "export { sdsSharedStyles, sdsLedStyles, defineElement } from './sds-shared.js';",
           ...requested.map((name) => `export * from './sds-${name}.js';`),
         ].join('\n')
-      : "export * from './index.js';\n";
+      : `export const SDS_VERSION = ${JSON.stringify(version)};\nexport * from './index.js';\n`;
 
     await esbuild.build({
       stdin: {
@@ -200,17 +231,17 @@ async function buildAndCopy(requested) {
       minify,
       sourcemap,
       legalComments: 'none',
+      banner: { js: `/* ${verStamp} · ${scopeLabel} · ${modeLabel} */` },
       nodePaths: [path.join(REPO_ROOT, 'node_modules')],
       external: externalLit ? ['lit', 'lit/*'] : [],
       outfile: jsOut,
     });
-    const modeLabel = externalLit ? 'lit external' : 'lit bundled';
-    const scopeLabel = requested ? `${requested.length} components` : 'all components';
-    outputs.push(`sds.js (${formatSize(jsOut)} · ${scopeLabel}, ${modeLabel})`);
+    const scopeSummary = requested ? `${requested.length} components` : 'all components';
+    outputs.push(`sds.js (${formatSize(jsOut)} · ${scopeSummary}, ${modeLabel})`);
     if (sourcemap) outputs.push('sds.js.map');
   }
 
-  console.log(`Built SDS assets into ${targetDir}:`);
+  console.log(`Built ${verStamp} assets into ${targetDir}:`);
   for (const line of outputs) console.log(`  - ${line}`);
 }
 

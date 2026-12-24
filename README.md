@@ -10,11 +10,14 @@ Built for visual consistency between Seth's **portfolio** and **service dashboar
 
 ```text
 sds/
-├── package.json              # lit + esbuild for single-file consumer bundles
+├── CHANGELOG.md              # SemVer release history
+├── package.json              # Version source of truth, lit + esbuild
 ├── scripts/
-│   └── build-site.mjs        # Builds static GitHub Pages showcase (zero CDN)
+│   ├── build-site.mjs        # Builds static GitHub Pages showcase (zero CDN)
+│   └── release.mjs           # Bumps version, updates CHANGELOG, builds & tags
 ├── .github/workflows/
-│   └── pages.yml             # Auto-deploys showcase to GitHub Pages on push
+│   ├── pages.yml             # Auto-deploys showcase to GitHub Pages on push
+│   └── release.yml           # Publishes GitHub Release + bundled assets on v* tags
 └── skills/
     └── sds/                  # Antigravity skill root
         ├── SKILL.md
@@ -22,7 +25,7 @@ sds/
         ├── resources/        # sds-tokens.css, sds-base.css, <sds-*> Lit components
         ├── examples/         # showcase.html
         └── scripts/
-            └── copy-sds.mjs  # Builds bundled sds.js + sds.css into any consumer project
+            └── copy-sds.mjs  # Builds version-stamped sds.js + sds.css into any consumer
 ```
 
 ## Syncing Across Devices (Antigravity)
@@ -72,4 +75,18 @@ Then drop two lines into any HTML page (zero build step, zero import map):
 ```html
 <link rel="stylesheet" href="./sds/sds.css" />
 <script type="module" src="./sds/sds.js"></script>
+```
+
+Built assets include a top banner comment (`/* SDS v1.1.0 (<sha>) */`) and export `SDS_VERSION` from `sds.js` so every consumer stays traceable to an exact release.
+
+## Versioning & Releases
+
+SDS follows **Semantic Versioning** (`package.json` is the single source of truth; see [CHANGELOG.md](./CHANGELOG.md)):
+
+```bash
+# Bump version, promote [Unreleased] in CHANGELOG.md, verify build, commit & tag
+pnpm run release patch   # or: minor | major | 1.2.0
+
+# Push main and the new vX.Y.Z tag (triggers both GitHub Pages & GitHub Release)
+git push origin main --follow-tags
 ```

@@ -35,7 +35,7 @@ Read only the reference files you need for the task:
 
 ### 1. Build & copy bundled assets into the target project
 
-Run the bundled script from the target project root. By default it uses `esbuild` to emit just **two files**—`sds.css` (tokens + base) and `sds.js` (tree-shaken ES module with Lit bundled in):
+Run the bundled script from the target project root. By default it uses `esbuild` to emit just **two version-stamped files**—`sds.css` (tokens + base) and `sds.js` (tree-shaken ES module exporting `SDS_VERSION` with Lit bundled in):
 
 ```bash
 node "<skill-dir>/scripts/copy-sds.mjs" ./public/sds
