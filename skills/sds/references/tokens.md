@@ -50,6 +50,6 @@ Source of truth: [sds-tokens.css](../resources/styles/sds-tokens.css) and [sds-b
 ## 5. Base CSS Utility Classes (`sds-base.css`)
 
 - Layout: `.sds-canvas`, `.sds-container`, `.sds-container--narrow` (`760px`), `.sds-stack`, `.sds-row`, `.sds-grid`
-- Typography: `.sds-heading`, `.sds-eyebrow`, `.sds-mono`, `.sds-muted`, `.sds-prose`, `.sds-link`
+- Typography: `.sds-heading`, `.sds-eyebrow`, `.sds-mono`, `.sds-muted`, `.sds-prose` (long-form headings, lists, blockquotes, tables, figures, `<kbd>`, `<details>`, `<pre><code>`, and dual-theme `.shiki` support), `.sds-link`
 - Structure: `.sds-divider` (dashed), `.sds-divider--solid`, `.sds-table-wrap` + `.sds-table` + `.sds-num`
 - Accessibility: `.sds-sr-only`
