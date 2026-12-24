@@ -9,6 +9,8 @@ This project adheres to [Semantic Versioning](https://semver.org/):
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
 - Expanded `.sds-prose` in `sds-base.css` with full long-form typography (`h1`–`h4`, lists with monospace markers, `<kbd>`, `<mark>`, `<pre><code>`, blockquotes, figures, tables, `<details>`/`<summary>`, and dual-theme Shiki support wired to SDS light/dark modes).
 - Added SemVer versioning: `SDS_VERSION` export and version/SHA banners stamped into built `sds.css` and `sds.js` consumer assets, `pnpm run release` script, dynamic version badge on the GitHub Pages showcase, and automated GitHub Releases on `v*` tags.
 
