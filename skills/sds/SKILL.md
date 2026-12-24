@@ -33,36 +33,35 @@ Read only the reference files you need for the task:
 
 ## Workflow: Using SDS in a Project
 
-### 1. Build & copy bundled assets into the target project
+### 1. Download a pinned GitHub Release (Default)
 
-Run the bundled script from the target project root. By default it uses `esbuild` to emit just **two version-stamped files**—`sds.css` (tokens + base) and `sds.js` (tree-shaken ES module exporting `SDS_VERSION` with Lit bundled in):
-
-```bash
-node "<skill-dir>/scripts/copy-sds.mjs" ./public/sds
-```
-
-Tree-shake to only the components the consumer uses:
+Pull the prebuilt, version-stamped `sds.css` and `sds.js` (Lit runtime bundled in) from a pinned release on [`sethbrad/sds`](https://github.com/sethbrad/sds/releases):
 
 ```bash
-node "<skill-dir>/scripts/copy-sds.mjs" ./public/sds --components=nav,panel,button,badge,stat
+# With GitHub CLI (replace v1.1.0 with the latest release tag)
+gh release download v1.1.0 -R sethbrad/sds -p "sds.css" -p "sds.js" -D ./public/sds
 ```
 
-Useful flags:
-- `--external-lit` — leaves `lit` external for Vite/npm apps that already install `lit`.
-- `--styles-only` — emits only `sds.css`.
-- `--no-minify` / `--sourcemap` — readable output or source maps for debugging.
-- `--source` — copies raw unbundled `.css`/`.js` source files instead of building.
+Or with `curl` (no GitHub auth or local tooling required):
+
+```bash
+mkdir -p ./public/sds
+curl -fL "https://github.com/sethbrad/sds/releases/download/v1.1.0/sds.css" -o ./public/sds/sds.css
+curl -fL "https://github.com/sethbrad/sds/releases/download/v1.1.0/sds.js" -o ./public/sds/sds.js
+```
+
+Both files carry a `/* SDS vX.Y.Z (<sha>) */` header banner and `sds.js` exports `SDS_VERSION` so consumers stay traceable to an exact release.
+
+> **Testing unreleased local SDS edits**: Only when actively developing SDS locally before cutting a tag, run `node "<skill-dir>/scripts/copy-sds.mjs" ./public/sds` (supports `--components=...`, `--styles-only`, `--no-minify`, `--sourcemap`, `--source`).
 
 ### 2. Include in any page or app
 
-Because `sds.js` bundles Lit by default, consumers need **zero build config, zero npm packages, and zero import maps**:
+Because `sds.js` bundles Lit, consumers need **zero build config, zero npm packages, and zero import maps**:
 
 ```html
 <link rel="stylesheet" href="./sds/sds.css" />
 <script type="module" src="./sds/sds.js"></script>
 ```
-
-*(If using `--external-lit` inside a bundler like Vite, just `import './sds/sds.css'; import './sds/sds.js';`.)*
 
 ### 3. Theming & Density
 
